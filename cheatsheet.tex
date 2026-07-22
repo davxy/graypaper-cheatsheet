@@ -1,0 +1,510 @@
+% JAM Gray Paper — Index of Notation, cheat-sheet edition.
+% Self-contained: does not depend on the graypaper sources.
+% Content derived from graypaper text/definitions.tex and preamble.tex.
+\documentclass[8pt,a4paper]{extarticle}
+
+\usepackage[a4paper,margin=9mm,bottom=11mm]{geometry}
+\usepackage{mathtools}
+\usepackage{mathabx}      % zodiac host-call symbols, misc math
+\usepackage{mathbbol}     % lowercase blackboard (\mathbb{b}), as in the GP
+\usepackage{eufrak}       % \mathfrak
+\usepackage{lmodern}
+\usepackage{multicol}
+\usepackage{needspace}
+\usepackage{xcolor}
+\usepackage[T1]{fontenc}
+
+\definecolor{accent}{HTML}{7C2B26}
+\definecolor{muted}{HTML}{6F6C64}
+\definecolor{band}{HTML}{F1EFE9}
+
+\setlength{\parindent}{0pt}
+\linespread{0.92}
+\setlength{\columnsep}{5mm}
+\setlength{\columnseprule}{0.2pt}
+\renewcommand{\columnseprulecolor}{\color{lightgray}}
+\pagestyle{empty}
+
+% The Gray Paper draft version this sheet tracks.
+\newcommand{\gpversion}{0.8.0}
+
+% Sequence brackets, as in the GP.
+\newcommand{\lseq}{[\mkern-5mu[}
+\newcommand{\rseq}{]\mkern-5mu]}
+
+% Font sizes.
+\newcommand{\entryfs}{\fontsize{5.6}{6.4}\selectfont}
+\newcommand{\symfs}{\fontsize{6.4}{6.4}\selectfont}
+\newcommand{\headfs}{\fontsize{6.3}{7.0}\selectfont}
+\newcommand{\titlefs}{\fontsize{10}{11}\selectfont}
+\newcommand{\notefs}{\fontsize{5.3}{6.1}\selectfont}
+
+% Section header.
+\newcommand{\cshead}[1]{%
+  \par\needspace{4\baselineskip}\vspace{3pt}%
+  {\color{accent}\headfs\scshape\bfseries #1}%
+  \par\vspace{1pt}{\color{lightgray}\hrule height 0.2pt}\vspace{2pt}%
+}
+
+% Symbol box: at least 2.4em wide, but never overlaps the description.
+\newcommand{\symbox}[1]{%
+  \leavevmode\setbox0\hbox{{\symfs\color{accent}$#1$}}%
+  \ifdim\wd0<2.15em \makebox[2.4em][l]{\box0}\else\box0\hspace{0.35em}\fi}
+% Entry: symbol + description, hanging indent.
+\newcommand{\e}[2]{\par\hangindent=2.6em\hangafter=1
+  \symbox{#1}{\entryfs #2}\par}
+% Sub-entry (indented).
+\newcommand{\se}[2]{\par\leftskip=1.1em\hangindent=3.5em\hangafter=1
+  \symbox{#1}{\entryfs #2}\par\leftskip=0pt}
+% Tuple-field entry (for the set-structures page).
+\newcommand{\f}[2]{\par\leftskip=0.6em\hangindent=2.6em\hangafter=1
+  \symbox{#1}{\entryfs #2}\par\leftskip=0pt}
+% Mnemonic letter.
+\newcommand{\m}[1]{\underline{#1}}
+% Muted parenthetical.
+\newcommand{\mut}[1]{{\fontsize{4.9}{5.6}\selectfont\color{muted}#1}}
+% Inline item for the host-call list.
+\newcommand{\hc}[2]{\mbox{{\symfs\color{accent}$#1$}~{\entryfs #2}}}
+
+\begin{document}
+
+% ---------------------------------------------------------------- masthead
+{\titlefs\scshape\bfseries JAM Gray Paper --- Index of Notation}\hfill
+{\headfs\color{muted}draft \gpversion{} \;\textperiodcentered\; cheat-sheet edition}
+\par\vspace{2pt}{\hrule height 0.8pt}\vspace{2pt}
+{\notefs\color{muted}%
+Typeface semantics: $\mathbb{A}$ blackboard: sets/types
+\textperiodcentered\ $\mathcal{A}$ calligraphic: imported/utility functions
+\textperiodcentered\ $\mathsf{A}$ sans-serif: constants
+\textperiodcentered\ $\mathbf{A}$ bold roman: block-context values
+\textperiodcentered\ $\Upsilon$ upper Greek: protocol functions
+\textperiodcentered\ $\sigma$ lower Greek: state
+\textperiodcentered\ $\mathbf{x}$ bold lower: sequences \& complex values.
+Underlined letters mark the mnemonic.}
+\par\vspace{3pt}
+
+\begin{multicols}{4}
+
+% ---------------------------------------------------------------- state
+\cshead{State $\sigma$ \& components}
+\e{\sigma}{\m{s}tate, the whole thing; $\sigma'$ posterior, $\sigma^0$ genesis}
+\e{\alpha}{core \m{a}uthorizations pool}
+\e{\beta}{recent activity \mut{($\beta\sim$\m{b}locks)}}
+\se{\beta_H}{last $\mathsf{H}=8$ blocks: header hash, state root, reported packages}
+\se{\beta_B}{Merkle mountain \m{b}elt of accumulation outputs}
+\e{\gamma}{Safrole (block-production) state}
+\se{\gamma_A}{ticket \m{a}ccumulator for next epoch}
+\se{\gamma_P}{\m{p}ending next-epoch validator keys \mut{($\Rightarrow\gamma_Z$)}}
+\se{\gamma_S}{current epoch slot-\m{s}ealer series \mut{(tickets or fallback keys)}}
+\se{\gamma_Z}{Bandersnatch ring root for ticket submissions}
+\e{\delta}{service accounts $\langle\mathbb{N}_S\rightarrow\mathbb{A}\rangle$ \mut{($\delta\sim$\m{d}ata)}; $\delta^\dagger$ post-accumulation, $\delta^\ddagger$ post-transfer}
+\e{\eta}{\m{e}ntropy: $\eta_0$ accumulator, $\eta_{1..3}$ epochal randomness}
+\e{\iota\,\kappa\,\lambda}{validator sets, Greek-alphabet order $=$ time order: $\iota$ \m{i}ncoming (staging) $\to$ $\kappa$ active (\m{k}urrent) $\to$ $\lambda$ \m{l}ast epoch's}
+\e{\pi}{activity statistics \mut{($\pi\sim$\m{p}erformance)}}
+\se{\pi_{V,L}}{\m{v}alidator stats: current epoch, \m{l}ast epoch}
+\se{\pi_{C,S}}{\m{c}ore stats, \m{s}ervice stats}
+\e{\rho}{availability assignments per core: pending \m{r}eport $+$ guarantee time; $\rho^\dagger$ post-judgment, $\rho^\ddagger$ post-assurances, $\rho'$ post-guarantees}
+\e{\tau}{most recent block's \m{t}imeslot}
+\e{\phi}{authorizations queue per core \mut{(feeds $\alpha$)}}
+\e{\chi}{privileged service indices}
+\se{\chi_M}{\m{m}anager (blessed) service}
+\se{\chi_A}{per-core \m{a}ssigners of auth queues}
+\se{\chi_V}{delegator: designates \m{v}alidators}
+\se{\chi_R}{\m{r}egistrar \mut{(low service indices)}}
+\se{\chi_Z}{always-accumulate services $+$ gas}
+\e{\psi}{disputes: past judgments}
+\se{\psi_{G,B,W}}{reports judged \m{g}ood / \m{b}ad / \m{w}onky}
+\se{\psi_O}{\m{o}ffending validators \mut{(punish set)}}
+\e{\omega}{accumulation ready-queue \mut{(\m{w}aiting on dependencies)}}
+\e{\xi}{accumulation history \mut{(recently-accumulated package hashes)}}
+\e{\theta}{last block's accumulation outputs}
+
+% ---------------------------------------------------------------- marks
+\cshead{Marks \& decorations}
+\e{x'}{posterior (post-block) value}
+\e{x^\dagger\,x^\ddagger}{intermediate mid-transition states, in order: $\dagger$ then $\ddagger$ then $'$}
+\e{\mathbf{H}^\natural}{latest finalized block \mut{($\natural$ natural $=$ settled)}}
+\e{\mathbf{H}^\flat}{head of the best chain \mut{($\flat$ flat $=$ tip)}}
+\e{\bar{x}\,\tilde{x}\,\mathring{x}}{Ed25519 / Bandersnatch / ring-proof flavors of keys, sigs, signing fns}
+\e{\lseq x\rseq_n}{sequences over $x$; subscript $=$ length, $\lseq x\rseq_{:n}$ max length}
+\e{A?}{$A\cup\{\emptyset\}$ --- optional value}
+\e{\nabla}{unexpected failure / invalid}
+\e{\prec}{``defined purely in terms of'': $y\prec x$}
+\e{\mathbf{x}}{bold $=$ sequence or abnormally complex value}
+
+% ---------------------------------------------------------------- block
+\cshead{Block terms (bold roman)}
+\e{\mathbf{B}}{\m{b}lock $=(\mathbf{H},\mathbf{E})$}
+\e{\mathbf{H}}{\m{h}eader; subscripts:}
+\se{\mathbf{H}_{P,R}}{\m{p}arent hash \textperiodcentered\ prio\m{r} state root}
+\se{\mathbf{H}_{X,T}}{e\m{x}trinsic hash \textperiodcentered\ \m{t}imeslot}
+\se{\mathbf{H}_{E,W,O}}{\m{e}poch, \m{w}inning-tickets, \m{o}ffenders markers}
+\se{\mathbf{H}_{I,A}}{author \m{i}ndex \textperiodcentered\ author key \mut{(derived)}}
+\se{\mathbf{H}_{V,S}}{entropy \m{v}rf sig \textperiodcentered\ block \m{s}eal}
+\e{\mathbf{E}}{\m{e}xtrinsic; subscripts:}
+\se{\mathbf{E}_{T,P}}{\m{t}ickets \textperiodcentered\ \m{p}reimages}
+\se{\mathbf{E}_{G,A}}{\m{g}uarantees \textperiodcentered\ \m{a}ssurances}
+\se{\mathbf{E}_{D}}{\m{d}isputes $=(\mathbf{E}_V$ \m{v}erdicts, $\mathbf{E}_C$ \m{c}ulprits, $\mathbf{E}_F$ \m{f}aults$)$}
+\e{\mathbf{A}}{\m{a}ncestor set of the block}
+\e{\mathbf{F}_v}{Bee\m{f}y signed commitment of validator $v$}
+\e{\mathbf{G}}{Ed25519 keys of \m{g}uarantors credited for reports}
+\e{\mathbf{M}\,\mathbf{M}^*}{guarantor-core assign\m{m}ents: current / previous rotation}
+\e{\mathbf{R}}{work-\m{r}eports newly available, ready to accumulate}
+\e{\mathbf{S}}{per-service accumulation \m{s}tatistics}
+\e{\mathbf{T}}{$\top$ if sealed with a \m{t}icket \mut{(not fallback)}}
+\e{\mathbf{U}}{$\top$ once block is a\m{u}dited}
+
+% ---------------------------------------------------------------- sets
+\cshead{Sets \& types (blackboard)}
+\e{\mathbb{N}\ \mathbb{Z}}{naturals \mut{(subscript $=$ one past max)} \textperiodcentered\ integers \mut{($\mathbb{Z}_{a\dots b}$ range)}}
+\se{\mathbb{N}_{B,G}}{\m{b}alance, \m{g}as \mut{(both $2^{64}$)}}
+\se{\mathbb{N}_{L,R}}{blob \m{l}ength ($2^{32}$), \m{r}egister value ($2^{64}$)}
+\se{\mathbb{N}_{S,T}}{\m{s}ervice index, \m{t}imeslot \mut{(both $2^{32}$)}}
+\e{\mathbb{A}}{service \m{a}ccounts}
+\e{\mathbb{B}_n\ \mathbb{b}_n}{\m{b}lobs (octet seqs) \textperiodcentered\ \m{b}itstrings; subscript $=$ length}
+\e{\mathbb{C}}{work-\m{c}ontexts \mut{(not $\mathbb{C}$omplex!)}}
+\e{\mathbb{D}}{work-\m{d}igests}
+\e{\mathbb{E}}{work execution \m{e}rrors}
+\e{\mathbb{F}}{\m{f}inite fields}
+\e{\mathbb{G}}{work-report \m{g}uarantees}
+\e{\mathbb{H}}{32-octet \m{h}ash values; $\bar{\mathbb{H}}$ Ed25519 keys, $\tilde{\mathbb{H}}$ Bandersnatch keys}
+\e{\mathbb{I}}{\m{i}nner-{\scshape pvm} instance states}
+\e{\mathbb{J}}{data segments $=\mathbb{B}_{\mathsf{W}_G=4104}$}
+\e{\mathbb{K}}{validator \m{k}ey-sets \mut{(bs, ed, bls, meta)}}
+\e{\mathbb{L}}{accumulation imp\m{l}ications}
+\e{\mathbb{M}}{{\scshape pvm} \m{m}emory ({\scshape ram}) states}
+\e{\mathbb{O}}{single-service accumulation \m{o}utputs}
+\e{\mathbb{P}}{work-\m{p}ackages}
+\e{\mathbb{R}}{work-\m{r}eports \mut{(not $\mathbb{R}$eals!)}}
+\e{\mathbb{S}}{partial \m{s}tate \mut{(accumulation)}}
+\e{\mathbb{T}}{slot-sealer \m{t}ickets}
+\e{\mathbb{U}}{operand t\m{u}ples \mut{(work-item $\to$ accumulate)}}
+\e{\mathbb{V}}{\m{v}alidator-set sizes; $\mathbb{V}_\mu$ readable / $\mathbb{V}_\mu^*$ writable {\scshape ram} indices; $\bar{\mathbb{V}}_k\langle m\rangle$ Ed25519 / $\tilde{\mathbb{V}}$ Bandersnatch / $\mathring{\mathbb{V}}$ ring-proof valid-signature sets}
+\e{\mathbb{W}}{\m{w}ork-items}
+\e{\mathbb{X}}{deferred transfers \mut{($\mathbb{X}\sim$\m{x}fer)}}
+\e{\mathbb{Y}}{availabilit\m{y} specifications}
+
+% ---------------------------------------------------------------- functions
+\cshead{Protocol functions (upper Greek)}
+\e{\Upsilon}{the state transition function $\sigma'=\Upsilon(\sigma,\mathbf{B})$}
+\e{\Delta}{accumulation: $\Delta_1$ one service, $\Delta_*$ parallel, $\Delta_+$ full sequential}
+\e{\Lambda}{historical \m{l}ookup \mut{(preimages)}}
+\e{\Xi}{work-report computation (refine pipeline): $\mathbf{r}=\Xi(\mathbf{p},c,\dots)$}
+\e{\Phi}{key nullifier \mut{(blacklist o\m{f}fender keys)}}
+\e{B}{\m{b}undle assembly \mut{(roman, not bold)}}
+\e{\Psi}{{\scshape pvm} invocation:}
+\se{\Psi_1\,\Psi_M\,\Psi_H}{single-step \textperiodcentered\ \m{m}arshalling \textperiodcentered\ \m{h}ost-call}
+\se{\Psi_I\,\Psi_R\,\Psi_A}{\m{I}s-Authorized \textperiodcentered\ \m{R}efine \textperiodcentered\ \m{A}ccumulate}
+
+% ---------------------------------------------------------------- host calls
+\cshead{Host calls $\Omega_\square$ (gas: $\mathsf{M}_\square$)}
+{\entryfs
+\hc{A}{assign} \textperiodcentered\
+\hc{B}{bless} \textperiodcentered\
+\hc{C}{checkpoint} \textperiodcentered\
+\hc{D}{designate} \textperiodcentered\
+\hc{E}{export} \textperiodcentered\
+\hc{F}{forget} \textperiodcentered\
+\hc{G}{gas} \textperiodcentered\
+\hc{H}{historical lookup} \textperiodcentered\
+\hc{I}{info} \textperiodcentered\
+\hc{J}{eject} \textperiodcentered\
+\hc{K}{kickoff-{\scshape pvm} (invoke)} \textperiodcentered\
+\hc{L}{lookup} \textperiodcentered\
+\hc{M}{make-{\scshape pvm} (machine)} \textperiodcentered\
+\hc{N}{new service} \textperiodcentered\
+\hc{O}{poke} \textperiodcentered\
+\hc{P}{peek} \textperiodcentered\
+\hc{Q}{query} \textperiodcentered\
+\hc{R}{read} \textperiodcentered\
+\hc{S}{solicit} \textperiodcentered\
+\hc{T}{transfer} \textperiodcentered\
+\hc{U}{upgrade} \textperiodcentered\
+\hc{V}{set-authority} \textperiodcentered\
+\hc{W}{write} \textperiodcentered\
+\hc{X}{expunge-{\scshape pvm}} \textperiodcentered\
+\hc{Y}{fetch} \textperiodcentered\
+\hc{Z}{pages} \textperiodcentered\
+\hc{\Taurus}{yield} \textperiodcentered\
+\hc{\Aries}{provide} \textperiodcentered\
+\hc{\Gemini}{grow heap}\par}
+
+% ---------------------------------------------------------------- utilities
+\cshead{Utilities (calligraphic)}
+\e{\mathcal{A}}{{\scshape mmr} \m{a}ppend}
+\e{\mathcal{B}_n}{octets $\to$ \m{b}its \mut{($\mathcal{B}^{-1}$ inverse)}}
+\e{\mathcal{C}^v_n\ \mathcal{R}^v_n}{erasure-\m{c}ode / \m{r}ecover, $v$ validators $n$ pieces}
+\e{\mathcal{D}}{original-shard count}
+\e{\mathcal{E}\ \mathcal{E}^{-1}}{s\m{e}rialize / deserialize}
+\e{\mathcal{F}}{\m{F}isher--Yates shuffle}
+\e{\mathcal{G}}{memory-sized \m{g}as fn \mut{(per-1024-octet terms)}}
+\e{\mathcal{H}\ \mathcal{H}_K}{Blake2b-256 \m{h}ash \textperiodcentered\ \m{K}eccak-256}
+\e{\mathcal{J}_x\ \mathcal{L}_x}{Merkle \m{j}ustification path \textperiodcentered\ \m{l}eaf page, for $2^x$-size pages}
+\e{\mathcal{K}\ \mathcal{V}}{\m{k}eys (domain) \textperiodcentered\ \m{v}alues (range) of a dictionary}
+\e{\mathcal{M}}{\m{M}erklize constant-depth; $\mathcal{M}_B$ well-\m{b}alanced, $\mathcal{M}_\sigma$ state, $\mathcal{M}_R$ {\scshape mmr} super-peak}
+\e{\mathcal{O}}{Bandersnatch ring r\m{o}ot}
+\e{\mathcal{P}_n}{zero-\m{p}ad to multiple of $n$}
+\e{\mathcal{Q}}{numeric se\m{q}uence from hash}
+\e{\mathcal{S}_k}{\m{s}ign with key $k$ \mut{($\bar{\mathcal{S}}$ Ed25519, $\mathcal{S}^{\textsc{bls}}$)}}
+\e{\mathcal{T}}{wall-clock \m{t}ime, s since JAM Common Era}
+\e{\mathcal{U}}{s\m{u}bstitute-if-nothing: first non-$\emptyset$ arg}
+\e{\mathcal{X}_n\ \mathcal{Z}_n}{sign-e\m{x}tend \textperiodcentered\ into-signed \mut{($\mathcal{Z}^{-1}$ inverse)}, for $\mathbb{N}_{2^{8n}}$}
+\e{\mathcal{Y}}{Bandersnatch {\scshape vrf} output / alias / entrop\m{y}}
+
+% ---------------------------------------------------------------- pvm
+\cshead{PVM registers (lower Greek variants)}
+\e{\varepsilon}{\m{e}xit reason of a transition}
+\e{\imath}{\m{i}nstruction counter \mut{(dotless i)}}
+\e{\zeta}{instruction sequence}
+\e{\mu}{\m{m}emory ({\scshape ram}), $\mu\in\mathbb{M}$}
+\e{\nu}{immediate \m{v}alues of an instruction}
+\e{\varpi}{basic blocks of the program \mut{(varpi)}}
+\e{\varrho}{gas counter \mut{(varrho)}; $\tilde{\varrho}$ gas-charged flag}
+\e{\varphi}{registers \mut{(varphi)}}
+\e{\varsigma}{export segment offset \mut{(varsigma)}}
+\e{\mathfrak{p}\ \mathfrak{x}\ \mathfrak{j}}{fraktur: \m{p}rogram blob \textperiodcentered\ conte\m{x}t \textperiodcentered\ \m{j}am-codec blob}
+
+% ---------------------------------------------------------------- constants
+\cshead{Constants (sans-serif, protocol values)}
+\e{\mathsf{A}}{$8$ s per \m{a}udit tranche}
+\e{\mathsf{B}_{I,L,S}}{deposits: $10$/item, $1$/octet, $100$ \m{b}ase}
+\e{\mathsf{C}}{$341$ \m{c}ores}
+\e{\mathsf{D}}{$19{,}200$ slots preimage expunge \m{d}elay}
+\e{\mathsf{E}}{$600$ slots per \m{e}poch}
+\e{\mathsf{F}}{$2$ audit bias \m{f}actor \mut{(per no-show)}}
+\e{\mathsf{G}_{A,I,R,T}}{\m{g}as: $10$M \m{a}ccumulate, $50$M \m{i}s-authorized, $5$G \m{r}efine, $3.5$G block \m{t}otal}
+\e{\mathsf{H}}{$8$ blocks of recent \m{h}istory}
+\e{\mathsf{I}\ \mathsf{J}}{$16$ \m{i}tems/package \textperiodcentered\ $8$ deps/report}
+\e{\mathsf{K}}{$16$ tic\m{k}ets max per extrinsic}
+\e{\mathsf{L}}{$14{,}400$ slots max \m{l}ookup-anchor age \mut{(24 h)}}
+\e{\mathsf{M}_\square}{host-call gas costs \mut{(see $\Omega$)}}
+\e{\mathsf{N}_{V,O}}{$16$ max verdicts \textperiodcentered\ $16$ max offenses per extrinsic}
+\e{\mathsf{O}\ \mathsf{Q}}{auth p\m{o}ol $8$ \textperiodcentered\ auth \m{q}ueue $80$, per core}
+\e{\mathsf{P}}{$6$ s slot \m{p}eriod}
+\e{\mathsf{R}}{$10$ slots guarantor \m{r}otation}
+\e{\mathsf{S}}{$2^{16}$ minimum public \m{s}ervice index}
+\e{\mathsf{T}\ \mathsf{U}}{$128$ extrinsics/package \textperiodcentered\ $5$ slots assurance timeo\m{u}t}
+\e{\mathsf{W}_\square}{sizes: $_A$ $64$k auth code, $_B$ $13{,}791{,}360$ bundle, $_C$ $4$M service code, $_G$ $4104$ segment, $_F$ $4488$ segment footprint, $_{M}$/$_X$ $3072$ imports/exports, $_R$ $48{\cdot}2^{10}$ report blobs, $_T$ $128$ memo}
+\e{\mathsf{Y}}{$500$ slots: ticket submission ends \mut{(epoch tail)}}
+\e{\mathsf{Z}_{A,I,P,Z}}{{\scshape pvm}: addr align $2$, init input $2^{24}$, page $2^{12}$, zone $2^{16}$}
+
+% ---------------------------------------------------------------- contexts
+\cshead{Signing contexts $\mathsf{X}_\square$}
+\e{\mathsf{X}_A}{\texttt{\$jam\_available} \mut{(assurances, Ed)}}
+\e{\mathsf{X}_B}{\texttt{\$jam\_beefy} \mut{(acc-root {\scshape mmr}, {\scshape bls})}}
+\e{\mathsf{X}_E}{\texttt{\$jam\_entropy} \mut{(on-chain entropy)}}
+\e{\mathsf{X}_F}{\texttt{\$jam\_fallback\_seal} \mut{(Bandersnatch)}}
+\e{\mathsf{X}_G}{\texttt{\$jam\_guarantee} \mut{(Ed)}}
+\e{\mathsf{X}_I}{\texttt{\$jam\_announce} \mut{(audit announce, Ed)}}
+\e{\mathsf{X}_T}{\texttt{\$jam\_ticket\_seal} \mut{(Ring{\scshape vrf})}}
+\e{\mathsf{X}_U}{\texttt{\$jam\_audit} \mut{(audit selection)}}
+\e{\mathsf{X}_\top\ \mathsf{X}_\bot}{\texttt{\$jam\_valid} / \texttt{\$jam\_invalid} \mut{(judgments, Ed)}}
+
+\end{multicols}
+
+% ---------------------------------------------------------------- traps
+\vspace{2pt}
+\begin{center}
+\colorbox{band}{\parbox{\dimexpr\textwidth-2\fboxsep}{%
+  {\color{accent}\headfs\scshape\bfseries Easily confused}\par\vspace{2pt}
+  \begin{multicols}{2}\entryfs
+  \textbullet\ $\mathbb{R}$ is work-reports, $\mathbb{C}$ is work-contexts --- never reals or complex numbers.\par
+  \textbullet\ $\phi$ (phi: auth queue, state) vs $\varphi$ (varphi: {\scshape pvm} registers).\par
+  \textbullet\ $\rho$ (rho: availability assignments) vs $\varrho$ (varrho: {\scshape pvm} gas counter).\par
+  \textbullet\ $\omega$ (ready queue, state) vs $\varpi$ (varpi: {\scshape pvm} basic blocks).\par
+  \textbullet\ $\xi$ (accumulation history, state) vs $\Xi$ (work-report computation, function).\par
+  \textbullet\ Four X's: $\chi$ privileges (state) \textperiodcentered\ $\mathbb{X}$ deferred transfers (set) \textperiodcentered\ $\mathcal{X}$ sign-extend (fn) \textperiodcentered\ $\mathsf{X}$ signing contexts (constants).\par
+  \textbullet\ Four H's: $\mathbf{H}$ header (block) \textperiodcentered\ $\mathbb{H}$ hashes (set) \textperiodcentered\ $\mathcal{H}$ Blake2b (fn) \textperiodcentered\ $\mathsf{H}=8$ recent-history length (constant).\par
+  \textbullet\ $\mathbb{V}$ is overloaded: validator-set sizes, readable {\scshape ram} indices ($\mathbb{V}_\mu$), and --- accented --- valid-signature sets.\par
+  \textbullet\ Subscripts are usually mnemonic even when the base letter isn't: $\psi_{G,B,W,O}$ $=$ good, bad, wonky, offenders.\par
+  \textbullet\ $\iota\to\kappa\to\lambda$ are consecutive in the Greek alphabet $=$ chronological: next $\to$ current $\to$ previous validators.\par
+  \end{multicols}
+}}
+\end{center}
+
+\clearpage
+
+% ================================================================ page 2
+% Set structures: the tuple fields of each blackboard set.
+
+{\titlefs\scshape\bfseries Set Structures --- Tuple Fields}\hfill
+{\headfs\color{muted}draft \gpversion{} \;\textperiodcentered\; cheat-sheet edition}
+\par\vspace{2pt}{\hrule height 0.8pt}\vspace{2pt}
+{\notefs\color{muted}%
+The named components of each structured set, with the field letters used when
+destructuring (e.g.\ $\mathbf{r}_\mathbf{s}$ is a report's availability
+specification). Bold fields are sequences, dictionaries or complex values.
+Types in gray.}
+\par\vspace{3pt}
+
+\begin{multicols}{4}
+
+% ---------------------------------------------------------------- accounts
+\cshead{$\mathbb{A}$ --- service account}
+\f{\mathbf{s}}{\m{s}torage dictionary \mut{$\langle\mathbb{B}\to\mathbb{B}\rangle$}}
+\f{\mathbf{p}}{\m{p}reimages \mut{$\langle\mathbb{H}\to\mathbb{B}\rangle$}}
+\f{\mathbf{l}}{preimage \m{l}ookup requests: (hash, length) $\to$ request-status timeslots \mut{$\langle(\mathbb{H},\mathbb{N}_L)\to\lseq\mathbb{N}_T\rseq_{:3}\rangle$}}
+\f{c}{\m{c}ode hash \mut{$\mathbb{H}$}}
+\f{b}{\m{b}alance \mut{$\mathbb{N}_B$}}
+\f{f}{gratis (\m{f}ree) storage offset \mut{$\mathbb{N}_B$}}
+\f{u}{a\m{u}thority service \mut{$\mathbb{N}_S$}}
+\f{x}{authority-protected balance \mut{$\mathbb{N}_B$}}
+\f{g}{minimum gas: accumulate \mut{$\mathbb{N}_G$}}
+\f{m}{minimum gas: on-transfer (\m{m}emo) \mut{$\mathbb{N}_G$}}
+\f{r}{c\m{r}eation timeslot \mut{$\mathbb{N}_T$}}
+\f{a}{most recent \m{a}ccumulation timeslot \mut{$\mathbb{N}_T$}}
+\f{p}{\m{p}arent service \mut{$\mathbb{N}_S$}}
+\f{i\ o\ t}{derived: \m{i}tem count \textperiodcentered\ \m{o}ctet footprint \textperiodcentered\ \m{t}hreshold (minimum) balance}
+\f{\mathbf{c}\ \mathbf{m}}{derived: \m{c}ode blob \textperiodcentered\ \m{m}etadata}
+
+% ---------------------------------------------------------------- valkey
+\cshead{$\mathbb{K}$ --- validator key-set}
+\f{b}{\m{B}andersnatch key \mut{$\tilde{\mathbb{H}}$}}
+\f{e}{\m{E}d25519 key \mut{$\bar{\mathbb{H}}$}}
+\f{l}{\textsc{b\m{l}s} key \mut{$\mathbb{B}_{144}$}}
+\f{m}{\m{m}etadata \mut{$\mathbb{B}_{128}$}}
+
+% ---------------------------------------------------------------- ticket
+\cshead{$\mathbb{T}$ --- slot-sealer ticket}
+\f{y}{ticket identifier: \textsc{vrf} output \mut{$\mathbb{H}$}}
+\f{e}{\m{e}ntry index \mut{$\mathbb{N}_2$}}
+
+% ---------------------------------------------------------------- defxfer
+\cshead{$\mathbb{X}$ --- deferred transfer}
+\f{s}{\m{s}ource service \mut{$\mathbb{N}_S$}}
+\f{d}{\m{d}estination service \mut{$\mathbb{N}_S$}}
+\f{u}{destination's a\m{u}thority service \mut{$\mathbb{N}_S$}}
+\f{a}{\m{a}mount \mut{$\mathbb{N}_B$}}
+\f{m}{\m{m}emo \mut{$\mathbb{B}_{128}$}}
+\f{g}{\m{g}as limit for on-transfer \mut{$\mathbb{N}_G$}}
+
+% ---------------------------------------------------------------- package
+\cshead{$\mathbb{P}$ --- work-package}
+\f{\mathbf{j}}{authorization token \mut{$\mathbb{B}$}}
+\f{h}{auth-code \m{h}ost service \mut{$\mathbb{N}_S$}}
+\f{u}{a\m{u}thorizer code hash \mut{$\mathbb{H}$}}
+\f{\mathbf{f}}{authorizer con\m{f}iguration \mut{$\mathbb{B}$}}
+\f{\mathbf{c}}{refinement \m{c}ontext \mut{$\mathbb{C}$}}
+\f{\mathbf{w}}{\m{w}ork-items \mut{$\lseq\mathbb{W}\rseq_{1:\mathsf{I}}$}}
+\f{a\ \mathbf{u}}{derived: \m{a}uthorizer hash $\mathcal{H}(\mathbf{u}\frown\mathcal{E}(\mathbf{f}))$ \textperiodcentered\ a\m{u}th code}
+
+% ---------------------------------------------------------------- item
+\cshead{$\mathbb{W}$ --- work-item}
+\f{s}{\m{s}ervice index \mut{$\mathbb{N}_S$}}
+\f{c}{service \m{c}ode hash at reporting \mut{$\mathbb{H}$}}
+\f{\mathbf{y}}{pa\m{y}load blob \mut{$\mathbb{B}$}}
+\f{g}{\m{g}as limit: refine \mut{$\mathbb{N}_G$}}
+\f{a}{gas limit: \m{a}ccumulate \mut{$\mathbb{N}_G$}}
+\f{\mathbf{i}}{\m{i}mported segments: (root, index) \mut{$\lseq(\mathbb{H},\mathbb{N})\rseq$}}
+\f{\mathbf{x}}{e\m{x}trinsic data: (hash, length) \mut{$\lseq(\mathbb{H},\mathbb{N}_L)\rseq$}}
+\f{e}{\m{e}xported segment count \mut{$\mathbb{N}$}}
+
+% ---------------------------------------------------------------- context
+\cshead{$\mathbb{C}$ --- refinement context}
+\f{a}{\m{a}nchor header hash \mut{$\mathbb{H}$}}
+\f{n}{anchor timeslot \mut{$\mathbb{N}_T$}}
+\f{s}{anchor posterior \m{s}tate root \mut{$\mathbb{H}$}}
+\f{b}{anchor accumulation-log super-peak (\m{b}elt) \mut{$\mathbb{H}$}}
+\f{l}{\m{l}ookup-anchor header hash \mut{$\mathbb{H}$}}
+\f{t}{lookup-anchor \m{t}imeslot \mut{$\mathbb{N}_T$}}
+\f{r}{lookup-anchor posterior state \m{r}oot \mut{$\mathbb{H}$}}
+\f{\mathbf{p}}{\m{p}rerequisite package hashes \mut{$\{\mathbb{H}\}$}}
+
+% ---------------------------------------------------------------- avspec
+\cshead{$\mathbb{Y}$ --- availability specification}
+\f{p}{work-\m{p}ackage hash \mut{$\mathbb{H}$}}
+\f{l}{bundle \m{l}ength \mut{$\mathbb{N}_L$}}
+\f{u}{erasure root \mut{$\mathbb{H}$}}
+\f{v}{erasure shard count \mut{$\mathbb{V}$}}
+\f{e}{s\m{e}gment root \mut{$\mathbb{H}$}}
+\f{n}{segment cou\m{n}t \mut{$\mathbb{N}$}}
+
+% ---------------------------------------------------------------- report
+\cshead{$\mathbb{R}$ --- work-report}
+\f{\mathbf{s}}{availability \m{s}pecification \mut{$\mathbb{Y}$}}
+\f{\mathbf{c}}{refinement \m{c}ontext \mut{$\mathbb{C}$}}
+\f{c}{\m{c}ore index \mut{$\mathbb{N}_\mathsf{C}$}}
+\f{a}{\m{a}uthorizer hash \mut{$\mathbb{H}$}}
+\f{g}{\m{g}as used by is-authorized \mut{$\mathbb{N}_G$}}
+\f{\mathbf{t}}{authorization \m{t}race (output) \mut{$\mathbb{B}$}}
+\f{\mathbf{l}}{segment-root \m{l}ookup: package hash $\to$ segment root \mut{$\langle\mathbb{H}\to\mathbb{H}\rangle$}}
+\f{\mathbf{d}}{work-\m{d}igests, one per item \mut{$\lseq\mathbb{D}\rseq_{1:\mathsf{I}}$}}
+
+% ---------------------------------------------------------------- digest
+\cshead{$\mathbb{D}$ --- work-digest}
+\f{s}{\m{s}ervice index \mut{$\mathbb{N}_S$}}
+\f{c}{service \m{c}ode hash \mut{$\mathbb{H}$}}
+\f{y}{pa\m{y}load hash \mut{$\mathbb{H}$}}
+\f{g}{accumulate \m{g}as limit \mut{$\mathbb{N}_G$}}
+\f{u}{refine gas \m{u}sed \mut{$\mathbb{N}_G$}}
+\f{i\ x\ z\ e}{refine load: \m{i}mport count \textperiodcentered\ e\m{x}trinsic count \textperiodcentered\ extrinsic si\m{z}e \textperiodcentered\ \m{e}xport count}
+\f{\mathbf{l}}{resu\m{l}t: output blob or error \mut{$\mathbb{B}\cup\mathbb{E}$}}
+
+% ---------------------------------------------------------------- guarantee
+\cshead{$\mathbb{G}$ --- guarantee}
+\f{\mathbf{r}}{the work-\m{r}eport \mut{$\mathbb{R}$}}
+\f{t}{report \m{t}imeslot \mut{$\mathbb{N}_T$}}
+\f{a}{credentials: (validator index, Ed25519 sig) \mut{$\lseq(\mathbb{N}_\mathbb{V},\bar{\mathbb{V}})\rseq_{2:3}$}}
+
+% ---------------------------------------------------------------- operand
+\cshead{$\mathbb{U}$ --- accumulation operand}
+\f{p}{work-\m{p}ackage hash \mut{$\mathbb{H}$}}
+\f{e}{s\m{e}gment root \mut{$\mathbb{H}$}}
+\f{a}{\m{a}uthorizer hash \mut{$\mathbb{H}$}}
+\f{y}{pa\m{y}load hash \mut{$\mathbb{H}$}}
+\f{g}{accumulate \m{g}as limit \mut{$\mathbb{N}_G$}}
+\f{\mathbf{l}}{work resu\m{l}t \mut{$\mathbb{B}\cup\mathbb{E}$}}
+\f{\mathbf{t}}{authorization \m{t}race \mut{$\mathbb{B}$}}
+
+% ---------------------------------------------------------------- partial state
+\cshead{$\mathbb{S}$ --- partial state \mut{(accumulation)}}
+\f{\mathbf{d}}{service accounts \mut{$\langle\mathbb{N}_S\to\mathbb{A}\rangle$}}
+\f{\mathbf{i}}{staging (\m{i}ncoming) validator set \mut{$\lseq\mathbb{K}\rseq_\mathbb{V}$}}
+\f{\mathbf{q}}{authorization \m{q}ueues \mut{$\lseq\lseq\mathbb{H}\rseq_\mathsf{Q}\rseq_\mathsf{C}$}}
+\f{m}{\m{m}anager service \mut{$\mathbb{N}_S$}}
+\f{\mathbf{a}}{per-core \m{a}ssigners \mut{$\lseq\mathbb{N}_S\rseq_\mathsf{C}$}}
+\f{v}{delegator (\m{v}alidator-designate) \mut{$\mathbb{N}_S$}}
+\f{r}{\m{r}egistrar service \mut{$\mathbb{N}_S$}}
+\f{\mathbf{z}}{always-accumulate services $+$ gas \mut{$\langle\mathbb{N}_S\to\mathbb{N}_G\rangle$}}
+
+% ---------------------------------------------------------------- implications
+\cshead{$\mathbb{L}$ --- accumulation implications}
+\f{s}{accumulating \m{s}ervice id \mut{$\mathbb{N}_S$}}
+\f{\mathbf{e}}{partial stat\m{e} \mut{$\mathbb{S}$}}
+\f{\mathbf{w}}{\m{w}ritten storage keys \mut{$\{(\mathbb{N}_S,\mathbb{B})\}$}}
+\f{\mathbf{r}}{modified preimage \m{r}equests \mut{$\{(\mathbb{N}_S,\mathbb{H},\mathbb{N}_L)\}$}}
+\f{i}{next free service \m{i}d \mut{$\mathbb{N}_S$}}
+\f{\mathbf{t}}{deferred \m{t}ransfers \mut{$\lseq\mathbb{X}\rseq$}}
+\f{y}{\m{y}ielded accumulation trie result \mut{$\mathbb{H}?$}}
+\f{\mathbf{p}}{\m{p}rovided preimages \mut{$\{(\mathbb{N}_S,\mathbb{B})\}$}}
+\f{\mathbf{s}}{derived: the accumulating account, $\mathbf{e}_\mathbf{d}[s]$}
+
+% ---------------------------------------------------------------- ram + inner pvm
+\cshead{$\mathbb{M}$ --- {\scshape pvm ram} \quad$\cdot$\quad $\mathbb{I}$ --- inner {\scshape pvm}}
+\f{\mathbf{v}}{$\mathbb{M}$: octet \m{v}alues \mut{$\lseq\mathbb{N}_{2^8}\rseq$}}
+\f{\mathbf{a}}{$\mathbb{M}$: page \m{a}ccess: read / write / none}
+\f{\mathfrak{p}}{$\mathbb{I}$: \m{p}rogram code blob \mut{$\mathbb{B}$}}
+\f{\mathbf{u}}{$\mathbb{I}$: {\scshape ram} \mut{$\mathbb{M}$}}
+\f{i}{$\mathbb{I}$: \m{i}nstruction counter \mut{$\mathbb{N}_R$}}
+\f{\tilde{g}}{$\mathbb{I}$: \m{g}as-charged flag \mut{$\{\bot,\top\}$}}
+
+% ---------------------------------------------------------------- state entries
+\cshead{State-entry tuples \mut{(not blackboard sets)}}
+\f{\rho[c]}{availability assignment, $\emptyset$ if core idle:}
+\f{\mathbf{g}}{\quad the \m{g}uarantee \mut{$\mathbb{G}$}}
+\f{t}{\quad assignment \m{t}imeslot \mut{$\mathbb{N}_T$}}
+\f{\beta_H[i]}{recent-block record:}
+\f{h}{\quad \m{h}eader hash \mut{$\mathbb{H}$}}
+\f{s}{\quad \m{s}tate root \mut{$\mathbb{H}$}}
+\f{b}{\quad accumulation-log super-peak (\m{b}elt) \mut{$\mathbb{H}$}}
+\f{t}{\quad \m{t}imeslot \mut{$\mathbb{N}_T$}}
+\f{\mathbf{p}}{\quad reported \m{p}ackages: hash $\to$ segment root \mut{$\langle\mathbb{H}\to\mathbb{H}\rangle$}}
+
+\end{multicols}
+
+\vspace{1pt}
+{\notefs\color{muted}Derived from the JAM Gray Paper by Gavin Wood, draft \gpversion{}
+(appendix ``Index of Notation'' and preamble macros).
+Corrections welcome --- this sheet tracks the Gray Paper and is updated per draft.}
+
+\end{document}

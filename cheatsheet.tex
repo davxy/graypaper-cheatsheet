@@ -3,7 +3,14 @@
 % Content derived from graypaper text/definitions.tex and preamble.tex.
 \documentclass[8pt,a4paper]{extarticle}
 
-\usepackage[a4paper,margin=9mm,bottom=11mm]{geometry}
+% Orientation: build with \def\landscapemode{1} for A4 landscape (see justfile).
+\ifdefined\landscapemode
+  \usepackage[a4paper,landscape,margin=9mm,bottom=11mm]{geometry}
+  \newcommand{\ncols}{6}
+\else
+  \usepackage[a4paper,margin=9mm,bottom=11mm]{geometry}
+  \newcommand{\ncols}{4}
+\fi
 \usepackage{mathtools}
 \usepackage{mathabx}      % zodiac host-call symbols, misc math
 \usepackage{mathbbol}     % lowercase blackboard (\mathbb{b}), as in the GP
@@ -83,7 +90,7 @@ Typeface semantics: $\mathbb{A}$ blackboard: sets/types
 Underlined letters mark the mnemonic.}
 \par\vspace{3pt}
 
-\begin{multicols}{4}
+\begin{multicols}{\ncols}
 
 % ---------------------------------------------------------------- state
 \cshead{State $\sigma$ \& components}
@@ -337,7 +344,7 @@ specification). Bold fields are sequences, dictionaries or complex values.
 Types in gray.}
 \par\vspace{3pt}
 
-\begin{multicols}{4}
+\begin{multicols}{\ncols}
 
 % ---------------------------------------------------------------- accounts
 \cshead{$\mathbb{A}$ --- service account}

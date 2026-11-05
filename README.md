@@ -16,7 +16,10 @@ The Gray Paper requires no particular math skill to read — the real cost is
 remembering a large vocabulary of single-letter symbols. This sheet is meant
 to be printed and taped next to your monitor.
 
-**Tracks Gray Paper draft: `0.8.0`** (see `\gpversion` in `cheatsheet.tex`).
+**Tracks Gray Paper draft: `0.8.0Δ`**, i.e. the unreleased `main` branch at
+commit `3861aed` (2026-10-30), 16 PRs after the 0.8.0 release (see
+`\gpversion` and `\gprevision` in `cheatsheet.tex`). Earlier builds are kept
+in `prev/`.
 
 ## Building
 

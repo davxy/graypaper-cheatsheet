@@ -32,8 +32,9 @@
 \renewcommand{\columnseprulecolor}{\color{lightgray}}
 \pagestyle{empty}
 
-% The Gray Paper draft version this sheet tracks.
-\newcommand{\gpversion}{0.8.0}
+% The Gray Paper draft this sheet tracks: main after 0.8.0 (the GP renders it 0.8.0Δ).
+\newcommand{\gpversion}{0.8.0$^{\Delta}$}
+\newcommand{\gprevision}{main 3861aed}
 
 % Sequence brackets, as in the GP.
 \newcommand{\lseq}{[\mkern-5mu[}
@@ -77,7 +78,7 @@
 
 % ---------------------------------------------------------------- masthead
 {\titlefs\scshape\bfseries JAM Gray Paper --- Index of Notation}\hfill
-{\headfs\color{muted}draft \gpversion{} \;\textperiodcentered\; cheat-sheet edition}
+{\headfs\color{muted}draft \gpversion{} (\gprevision) \;\textperiodcentered\; cheat-sheet edition}
 \par\vspace{2pt}{\hrule height 0.8pt}\vspace{2pt}
 {\notefs\color{muted}%
 Typeface semantics: $\mathbb{A}$ blackboard: sets/types
@@ -130,8 +131,8 @@ Underlined letters mark the mnemonic.}
 \cshead{Marks \& decorations}
 \e{x'}{posterior (post-block) value}
 \e{x^\dagger\,x^\ddagger}{intermediate mid-transition states, in order: $\dagger$ then $\ddagger$ then $'$}
-\e{\mathbf{H}^\natural}{latest finalized block \mut{($\natural$ natural $=$ settled)}}
-\e{\mathbf{H}^\flat}{head of the best chain \mut{($\flat$ flat $=$ tip)}}
+\e{\mathbf{B}^\natural}{latest finalized block \mut{($\natural$ natural $=$ settled)}; also on $\mathbf{H}$, $\mathbf{A}$, $\mathbf{U}$}
+\e{\mathbf{B}^\flat}{head of the best chain \mut{($\flat$ flat $=$ tip)}}
 \e{\bar{x}\,\tilde{x}\,\mathring{x}}{Ed25519 / Bandersnatch / ring-proof flavors of keys, sigs, signing fns}
 \e{\lseq x\rseq_n}{sequences over $x$; subscript $=$ length, $\lseq x\rseq_{:n}$ max length}
 \e{A?}{$A\cup\{\emptyset\}$ --- optional value}
@@ -165,7 +166,7 @@ Underlined letters mark the mnemonic.}
 \cshead{Sets \& types (blackboard)}
 \e{\mathbb{N}\ \mathbb{Z}}{naturals \mut{(subscript $=$ one past max)} \textperiodcentered\ integers \mut{($\mathbb{Z}_{a\dots b}$ range)}}
 \se{\mathbb{N}_{B,G}}{\m{b}alance, \m{g}as \mut{(both $2^{64}$)}}
-\se{\mathbb{N}_{L,R}}{blob \m{l}ength ($2^{32}$), \m{r}egister value ($2^{64}$)}
+\se{\mathbb{N}_{L,P,R}}{blob \m{l}ength ($2^{32}$), \m{p}reimage request length ($2^{32}{-}2$), \m{r}egister value ($2^{64}$)}
 \se{\mathbb{N}_{S,T}}{\m{s}ervice index, \m{t}imeslot \mut{(both $2^{32}$)}}
 \e{\mathbb{A}}{service \m{a}ccounts}
 \e{\mathbb{B}_n\ \mathbb{b}_n}{\m{b}lobs (octet seqs) \textperiodcentered\ \m{b}itstrings; subscript $=$ length}
@@ -177,7 +178,7 @@ Underlined letters mark the mnemonic.}
 \e{\mathbb{H}}{32-octet \m{h}ash values; $\bar{\mathbb{H}}$ Ed25519 keys, $\tilde{\mathbb{H}}$ Bandersnatch keys}
 \e{\mathbb{I}}{\m{i}nner-{\scshape pvm} instance states}
 \e{\mathbb{J}}{data segments $=\mathbb{B}_{\mathsf{W}_G=4104}$}
-\e{\mathbb{K}}{validator \m{k}ey-sets \mut{(bs, ed, bls, meta)}}
+\e{\mathbb{K}}{validator \m{k}ey-sets \mut{(bs, ed, bls, meta)}; $\mathbb{K}_0$ null key \mut{(replaces offenders)}}
 \e{\mathbb{L}}{accumulation imp\m{l}ications}
 \e{\mathbb{M}}{{\scshape pvm} \m{m}emory ({\scshape ram}) states}
 \e{\mathbb{O}}{single-service accumulation \m{o}utputs}
@@ -227,14 +228,15 @@ Underlined letters mark the mnemonic.}
 \hc{S}{solicit} \textperiodcentered\
 \hc{T}{transfer} \textperiodcentered\
 \hc{U}{upgrade} \textperiodcentered\
-\hc{V}{set-authority} \textperiodcentered\
+\hc{V}{supervisor} \textperiodcentered\
 \hc{W}{write} \textperiodcentered\
-\hc{X}{expunge-{\scshape pvm}} \textperiodcentered\
+\hc{X}{expunge {\scshape pvm} / module} \textperiodcentered\
 \hc{Y}{fetch} \textperiodcentered\
 \hc{Z}{pages} \textperiodcentered\
 \hc{\Taurus}{yield} \textperiodcentered\
 \hc{\Aries}{provide} \textperiodcentered\
-\hc{\Gemini}{grow heap}\par}
+\hc{\Gemini}{grow heap} \textperiodcentered\
+\hc{\Gamma}{compile module}\par}
 
 % ---------------------------------------------------------------- utilities
 \cshead{Utilities (calligraphic)}
@@ -293,7 +295,7 @@ Underlined letters mark the mnemonic.}
 \e{\mathsf{T}\ \mathsf{U}}{$128$ extrinsics/package \textperiodcentered\ $5$ slots assurance timeo\m{u}t}
 \e{\mathsf{W}_\square}{sizes: $_A$ $64$k auth code, $_B$ $13{,}791{,}360$ bundle, $_C$ $4$M service code, $_G$ $4104$ segment, $_F$ $4488$ segment footprint, $_{M}$/$_X$ $3072$ imports/exports, $_R$ $48{\cdot}2^{10}$ report blobs, $_T$ $128$ memo}
 \e{\mathsf{Y}}{$500$ slots: ticket submission ends \mut{(epoch tail)}}
-\e{\mathsf{Z}_{A,I,P,Z}}{{\scshape pvm}: addr align $2$, init input $2^{24}$, page $2^{12}$, zone $2^{16}$}
+\e{\mathsf{Z}_{A,C,I,J,P,Z}}{{\scshape pvm}: addr align $2$, max \m{c}ode $2^{25}$, init input $2^{24}$, max \m{j}ump-table entries $2^{24}$, page $2^{12}$, zone $2^{16}$}
 
 % ---------------------------------------------------------------- contexts
 \cshead{Signing contexts $\mathsf{X}_\square$}
@@ -320,6 +322,7 @@ Underlined letters mark the mnemonic.}
   \textbullet\ $\rho$ (rho: availability assignments) vs $\varrho$ (varrho: {\scshape pvm} gas counter).\par
   \textbullet\ $\omega$ (ready queue, state) vs $\varpi$ (varpi: {\scshape pvm} basic blocks).\par
   \textbullet\ $\xi$ (accumulation history, state) vs $\Xi$ (work-report computation, function).\par
+  \textbullet\ $\gamma$ (Safrole state) vs $\Gamma$: only as $\Omega_\Gamma$, the \texttt{compile} host call --- the one Greek-lettered host call.\par
   \textbullet\ Four X's: $\chi$ privileges (state) \textperiodcentered\ $\mathbb{X}$ deferred transfers (set) \textperiodcentered\ $\mathcal{X}$ sign-extend (fn) \textperiodcentered\ $\mathsf{X}$ signing contexts (constants).\par
   \textbullet\ Four H's: $\mathbf{H}$ header (block) \textperiodcentered\ $\mathbb{H}$ hashes (set) \textperiodcentered\ $\mathcal{H}$ Blake2b (fn) \textperiodcentered\ $\mathsf{H}=8$ recent-history length (constant).\par
   \textbullet\ $\mathbb{V}$ is overloaded: validator-set sizes, readable {\scshape ram} indices ($\mathbb{V}_\mu$), and --- accented --- valid-signature sets.\par
@@ -335,7 +338,7 @@ Underlined letters mark the mnemonic.}
 % Set structures: the tuple fields of each blackboard set.
 
 {\titlefs\scshape\bfseries Set Structures --- Tuple Fields}\hfill
-{\headfs\color{muted}draft \gpversion{} \;\textperiodcentered\; cheat-sheet edition}
+{\headfs\color{muted}draft \gpversion{} (\gprevision) \;\textperiodcentered\; cheat-sheet edition}
 \par\vspace{2pt}{\hrule height 0.8pt}\vspace{2pt}
 {\notefs\color{muted}%
 The named components of each structured set, with the field letters used when
@@ -350,12 +353,13 @@ Types in gray.}
 \cshead{$\mathbb{A}$ --- service account}
 \f{\mathbf{s}}{\m{s}torage dictionary \mut{$\langle\mathbb{B}\to\mathbb{B}\rangle$}}
 \f{\mathbf{p}}{\m{p}reimages \mut{$\langle\mathbb{H}\to\mathbb{B}\rangle$}}
-\f{\mathbf{l}}{preimage \m{l}ookup requests: (hash, length) $\to$ request-status timeslots \mut{$\langle(\mathbb{H},\mathbb{N}_L)\to\lseq\mathbb{N}_T\rseq_{:3}\rangle$}}
+\f{\mathbf{l}}{preimage \m{l}ookup requests: (hash, length) $\to$ request-status timeslots \mut{$\langle(\mathbb{H},\mathbb{N}_P)\to\lseq\mathbb{N}_T\rseq_{:3}\rangle$}}
 \f{c}{\m{c}ode hash \mut{$\mathbb{H}$}}
 \f{b}{\m{b}alance \mut{$\mathbb{N}_B$}}
 \f{f}{gratis (\m{f}ree) storage offset \mut{$\mathbb{N}_B$}}
-\f{u}{a\m{u}thority service \mut{$\mathbb{N}_S$}}
-\f{x}{authority-protected balance \mut{$\mathbb{N}_B$}}
+\f{u}{s\m{u}pervisor service \mut{$\mathbb{N}_S$}}
+\f{d}{supervisor's creation timeslot \mut{$\mathbb{N}_T$ (guards against index reuse)}}
+\f{x}{supervisor balance: spendable only by the supervisor, counts toward the footprint limit \mut{$\mathbb{N}_B$}}
 \f{g}{minimum gas: accumulate \mut{$\mathbb{N}_G$}}
 \f{m}{minimum gas: on-transfer (\m{m}emo) \mut{$\mathbb{N}_G$}}
 \f{r}{c\m{r}eation timeslot \mut{$\mathbb{N}_T$}}
@@ -363,6 +367,7 @@ Types in gray.}
 \f{p}{\m{p}arent service \mut{$\mathbb{N}_S$}}
 \f{i\ o\ t}{derived: \m{i}tem count \textperiodcentered\ \m{o}ctet footprint \textperiodcentered\ \m{t}hreshold (minimum) balance}
 \f{\mathbf{c}\ \mathbf{m}}{derived: \m{c}ode blob \textperiodcentered\ \m{m}etadata}
+\f{e}{derived: \m{e}ffective supervisor $\mathbf{d}[s]_e=u$ if $\mathbf{d}[u]$ exists with creation slot $d$, else $s$ itself}
 
 % ---------------------------------------------------------------- valkey
 \cshead{$\mathbb{K}$ --- validator key-set}
@@ -370,6 +375,7 @@ Types in gray.}
 \f{e}{\m{E}d25519 key \mut{$\bar{\mathbb{H}}$}}
 \f{l}{\textsc{b\m{l}s} key \mut{$\mathbb{B}_{144}$}}
 \f{m}{\m{m}etadata \mut{$\mathbb{B}_{128}$}}
+\f{\mathbb{K}_0}{null key: all zero, except Ed25519 $=[2,0,0,\dots]$ \mut{(no valid signature under any component)}}
 
 % ---------------------------------------------------------------- ticket
 \cshead{$\mathbb{T}$ --- slot-sealer ticket}
@@ -380,7 +386,7 @@ Types in gray.}
 \cshead{$\mathbb{X}$ --- deferred transfer}
 \f{s}{\m{s}ource service \mut{$\mathbb{N}_S$}}
 \f{d}{\m{d}estination service \mut{$\mathbb{N}_S$}}
-\f{u}{$\top$: credit destination's a\m{u}thority balance \mut{$\{\bot,\top\}$}}
+\f{u}{credit destination's s\m{u}pervisor balance ($\top$) or regular balance ($\bot$) \mut{$\{\bot,\top\}$}}
 \f{a}{\m{a}mount \mut{$\mathbb{N}_B$}}
 \f{m}{\m{m}emo \mut{$\mathbb{B}_{128}$}}
 \f{g}{\m{g}as limit for on-transfer \mut{$\mathbb{N}_G$}}
@@ -478,8 +484,7 @@ Types in gray.}
 \cshead{$\mathbb{L}$ --- accumulation implications}
 \f{s}{accumulating \m{s}ervice id \mut{$\mathbb{N}_S$}}
 \f{\mathbf{e}}{partial stat\m{e} \mut{$\mathbb{S}$}}
-\f{\mathbf{w}}{\m{w}ritten storage keys \mut{$\{(\mathbb{N}_S,\mathbb{B})\}$}}
-\f{\mathbf{r}}{modified preimage \m{r}equests \mut{$\{(\mathbb{N}_S,\mathbb{H},\mathbb{N}_L)\}$}}
+\f{\mathbf{w}}{services \m{w}ritten (modified) \mut{$\{\mathbb{N}_S\}$}; if a service and its supervisor both modify it in one round, the service's own results are dropped \mut{(except provisions)}}
 \f{i}{next free service \m{i}d \mut{$\mathbb{N}_S$}}
 \f{\mathbf{t}}{deferred \m{t}ransfers \mut{$\lseq\mathbb{X}\rseq$}}
 \f{y}{\m{y}ielded accumulation trie result \mut{$\mathbb{H}?$}}
@@ -494,6 +499,8 @@ Types in gray.}
 \f{\mathbf{u}}{$\mathbb{I}$: {\scshape ram} \mut{$\mathbb{M}$}}
 \f{i}{$\mathbb{I}$: \m{i}nstruction counter \mut{$\mathbb{N}_R$}}
 \f{\tilde{g}}{$\mathbb{I}$: \m{g}as-charged flag \mut{$\{\bot,\top\}$}}
+\f{h}{$\mathbb{I}$: compiled-module \m{h}andle \mut{$\mathbb{N}$}}
+\f{\mathfrak{x}}{refine host-call context $(\mathbf{m},\mathbf{c},\mathbf{e})$: \m{m}achines $\langle\mathbb{N}\to\mathbb{I}\rangle$ \textperiodcentered\ \m{c}ompiled modules $\langle\mathbb{N}\to\mathbb{B}\rangle$ \textperiodcentered\ \m{e}xported segments $\lseq\mathbb{J}\rseq$}
 
 % ---------------------------------------------------------------- state entries
 \cshead{State-entry tuples \mut{(not blackboard sets)}}
@@ -510,8 +517,8 @@ Types in gray.}
 \end{multicols}
 
 \vspace{1pt}
-{\notefs\color{muted}Derived from the JAM Gray Paper by Gavin Wood, draft \gpversion{}
-(appendix ``Index of Notation'' and preamble macros).
+{\notefs\color{muted}Derived from the JAM Gray Paper by Gavin Wood, draft \gpversion{} (\gprevision;
+appendix ``Index of Notation'' and preamble macros).
 Corrections welcome --- this sheet tracks the Gray Paper and is updated per draft.}
 
 \end{document}

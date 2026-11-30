@@ -32,9 +32,9 @@
 \renewcommand{\columnseprulecolor}{\color{lightgray}}
 \pagestyle{empty}
 
-% The Gray Paper draft this sheet tracks: main after 0.8.0 (the GP renders it 0.8.0Δ).
-\newcommand{\gpversion}{0.8.0$^{\Delta}$}
-\newcommand{\gprevision}{main 3861aed}
+% The Gray Paper release this sheet tracks.
+\newcommand{\gpversion}{0.8.1}
+\newcommand{\gprevision}{tag v0.8.1}
 
 % Sequence brackets, as in the GP.
 \newcommand{\lseq}{[\mkern-5mu[}
@@ -114,12 +114,12 @@ Underlined letters mark the mnemonic.}
 \e{\rho}{availability assignments per core: pending \m{r}eport $+$ guarantee time; $\rho^\dagger$ post-judgment, $\rho^\ddagger$ post-assurances, $\rho'$ post-guarantees}
 \e{\tau}{most recent block's \m{t}imeslot}
 \e{\phi}{authorizations queue per core \mut{(feeds $\alpha$)}}
-\e{\chi}{privileged service indices}
-\se{\chi_M}{\m{m}anager (blessed) service}
-\se{\chi_A}{per-core \m{a}ssigners of auth queues}
-\se{\chi_V}{delegator: designates \m{v}alidators}
-\se{\chi_R}{\m{r}egistrar \mut{(low service indices)}}
-\se{\chi_Z}{always-accumulate services $+$ gas}
+\e{\chi}{privileged service indices, $\chi\in\mathbb{X}$}
+\se{\chi_m}{\m{m}anager (blessed) service}
+\se{\chi_\mathbf{a}}{per-core \m{a}ssigners of auth queues}
+\se{\chi_v}{delegator: designates \m{v}alidators}
+\se{\chi_r}{\m{r}egistrar \mut{(low service indices)}}
+\se{\chi_\mathbf{z}}{always-accumulate services $+$ gas}
 \e{\psi}{disputes: past judgments}
 \se{\psi_{G,B,W}}{reports judged \m{g}ood / \m{b}ad / \m{w}onky}
 \se{\psi_O}{\m{o}ffending validators \mut{(punish set)}}
@@ -185,11 +185,11 @@ Underlined letters mark the mnemonic.}
 \e{\mathbb{P}}{work-\m{p}ackages}
 \e{\mathbb{R}}{work-\m{r}eports \mut{(not $\mathbb{R}$eals!)}}
 \e{\mathbb{S}}{partial \m{s}tate \mut{(accumulation)}}
-\e{\mathbb{T}}{slot-sealer \m{t}ickets}
+\e{\mathbb{T}\ \mathbb{t}}{slot-sealer \m{t}ickets \textperiodcentered\ deferred \m{t}ransfers}
 \e{\mathbb{U}}{operand t\m{u}ples \mut{(work-item $\to$ accumulate)}}
 \e{\mathbb{V}}{\m{v}alidator-set sizes; $\mathbb{V}_\mu$ readable / $\mathbb{V}_\mu^*$ writable {\scshape ram} indices; $\bar{\mathbb{V}}_k\langle m\rangle$ Ed25519 / $\tilde{\mathbb{V}}$ Bandersnatch / $\mathring{\mathbb{V}}$ ring-proof valid-signature sets}
 \e{\mathbb{W}}{\m{w}ork-items}
-\e{\mathbb{X}}{deferred transfers \mut{($\mathbb{X}\sim$\m{x}fer)}}
+\e{\mathbb{X}}{privilege assignments \mut{($\chi\in\mathbb{X}$)}}
 \e{\mathbb{Y}}{availabilit\m{y} specifications}
 
 % ---------------------------------------------------------------- functions
@@ -281,19 +281,19 @@ Underlined letters mark the mnemonic.}
 \e{\mathsf{D}}{$19{,}200$ slots preimage expunge \m{d}elay}
 \e{\mathsf{E}}{$600$ slots per \m{e}poch}
 \e{\mathsf{F}}{$2$ audit bias \m{f}actor \mut{(per no-show)}}
-\e{\mathsf{G}_{A,I,R,T}}{\m{g}as: $10$M \m{a}ccumulate, $50$M \m{i}s-authorized, $5$G \m{r}efine, $3.5$G block \m{t}otal}
+\e{\mathsf{G}_{A,I,R,T}}{\m{g}as: $47$M \m{a}ccumulate, $235$M \m{i}s-authorized, $23.5$G \m{r}efine, $16.45$G block \m{t}otal \mut{($10$ ms, $50$ ms, $5$ s, $3.5$ s at $4.7$ GHz)}}
 \e{\mathsf{H}}{$8$ blocks of recent \m{h}istory}
 \e{\mathsf{I}\ \mathsf{J}}{$16$ \m{i}tems/package \textperiodcentered\ $8$ deps/report}
 \e{\mathsf{K}}{$16$ tic\m{k}ets max per extrinsic}
 \e{\mathsf{L}}{$14{,}400$ slots max \m{l}ookup-anchor age \mut{(24 h)}}
 \e{\mathsf{M}_\square}{host-call gas costs \mut{(see $\Omega$)}}
-\e{\mathsf{N}_{V,O}}{$16$ max verdicts \textperiodcentered\ $16$ max offenses per extrinsic}
+\e{\mathsf{N}_{V,O,P,D}}{per extrinsic: $16$ max \m{v}erdicts, $16$ max \m{o}ffenses, $256$ max \m{p}reimages, $2^{25}$ max preimage \m{d}ata octets}
 \e{\mathsf{O}\ \mathsf{Q}}{auth p\m{o}ol $8$ \textperiodcentered\ auth \m{q}ueue $80$, per core}
 \e{\mathsf{P}}{$6$ s slot \m{p}eriod}
 \e{\mathsf{R}}{$10$ slots guarantor \m{r}otation}
 \e{\mathsf{S}}{$2^{16}$ minimum public \m{s}ervice index}
 \e{\mathsf{T}\ \mathsf{U}}{$128$ extrinsics/package \textperiodcentered\ $5$ slots assurance timeo\m{u}t}
-\e{\mathsf{W}_\square}{sizes: $_A$ $64$k auth code, $_B$ $13{,}791{,}360$ bundle, $_C$ $4$M service code, $_G$ $4104$ segment, $_F$ $4488$ segment footprint, $_{M}$/$_X$ $3072$ imports/exports, $_R$ $48{\cdot}2^{10}$ report blobs, $_T$ $128$ memo}
+\e{\mathsf{W}_\square}{sizes: $_A$ $192{\cdot}2^{10}$ auth code, $_B$ $13{,}904{,}950$ bundle, $_C$ $4$M service code, $_G$ $4104$ segment, $_F$ $4488$ segment footprint, $_I$ $13{,}791{,}360$ package input data, $_{M}$/$_X$ $3072$ imports/exports, $_R$ $48{\cdot}2^{10}$ report blobs, $_T$ $128$ memo}
 \e{\mathsf{Y}}{$500$ slots: ticket submission ends \mut{(epoch tail)}}
 \e{\mathsf{Z}_{A,C,I,J,P,Z}}{{\scshape pvm}: addr align $2$, max \m{c}ode $2^{25}$, init input $2^{24}$, max \m{j}ump-table entries $2^{24}$, page $2^{12}$, zone $2^{16}$}
 
@@ -316,6 +316,7 @@ Underlined letters mark the mnemonic.}
 \begin{center}
 \colorbox{band}{\parbox{\dimexpr\textwidth-2\fboxsep}{%
   {\color{accent}\headfs\scshape\bfseries Easily confused}\par\vspace{2pt}
+  \setlength{\multicolsep}{0pt}%
   \begin{multicols}{2}\entryfs
   \textbullet\ $\mathbb{R}$ is work-reports, $\mathbb{C}$ is work-contexts --- never reals or complex numbers.\par
   \textbullet\ $\phi$ (phi: auth queue, state) vs $\varphi$ (varphi: {\scshape pvm} registers).\par
@@ -323,7 +324,9 @@ Underlined letters mark the mnemonic.}
   \textbullet\ $\omega$ (ready queue, state) vs $\varpi$ (varpi: {\scshape pvm} basic blocks).\par
   \textbullet\ $\xi$ (accumulation history, state) vs $\Xi$ (work-report computation, function).\par
   \textbullet\ $\gamma$ (Safrole state) vs $\Gamma$: only as $\Omega_\Gamma$, the \texttt{compile} host call --- the one Greek-lettered host call.\par
-  \textbullet\ Four X's: $\chi$ privileges (state) \textperiodcentered\ $\mathbb{X}$ deferred transfers (set) \textperiodcentered\ $\mathcal{X}$ sign-extend (fn) \textperiodcentered\ $\mathsf{X}$ signing contexts (constants).\par
+  \textbullet\ Four X's: $\chi$ privileges (state) \textperiodcentered\ $\mathbb{X}$ privileges type (set, $\chi\in\mathbb{X}$) \textperiodcentered\ $\mathcal{X}$ sign-extend (fn) \textperiodcentered\ $\mathsf{X}$ signing contexts (constants).\par
+  \textbullet\ $\mathbb{T}$ (slot-sealer tickets) vs $\mathbb{t}$ (deferred transfers, lowercase blackboard).\par
+  \textbullet\ $\mathbb{N}_P$ (preimage request lengths, set) vs $\mathsf{N}_P=256$ (max preimages per extrinsic, constant).\par
   \textbullet\ Four H's: $\mathbf{H}$ header (block) \textperiodcentered\ $\mathbb{H}$ hashes (set) \textperiodcentered\ $\mathcal{H}$ Blake2b (fn) \textperiodcentered\ $\mathsf{H}=8$ recent-history length (constant).\par
   \textbullet\ $\mathbb{V}$ is overloaded: validator-set sizes, readable {\scshape ram} indices ($\mathbb{V}_\mu$), and --- accented --- valid-signature sets.\par
   \textbullet\ Subscripts are usually mnemonic even when the base letter isn't: $\psi_{G,B,W,O}$ $=$ good, bad, wonky, offenders.\par
@@ -366,7 +369,7 @@ Types in gray.}
 \f{a}{most recent \m{a}ccumulation timeslot \mut{$\mathbb{N}_T$}}
 \f{p}{\m{p}arent service \mut{$\mathbb{N}_S$}}
 \f{i\ o\ t}{derived: \m{i}tem count \textperiodcentered\ \m{o}ctet footprint \textperiodcentered\ \m{t}hreshold (minimum) balance}
-\f{\mathbf{c}\ \mathbf{m}}{derived: \m{c}ode blob \textperiodcentered\ \m{m}etadata}
+\f{\mathbf{c}}{derived: \m{c}ode blob $\mathbf{p}[c]$}
 \f{e}{derived: \m{e}ffective supervisor $\mathbf{d}[s]_e=u$ if $\mathbf{d}[u]$ exists with creation slot $d$, else $s$ itself}
 
 % ---------------------------------------------------------------- valkey
@@ -383,7 +386,7 @@ Types in gray.}
 \f{e}{\m{e}ntry index \mut{$\mathbb{N}_2$}}
 
 % ---------------------------------------------------------------- defxfer
-\cshead{$\mathbb{X}$ --- deferred transfer}
+\cshead{$\mathbb{t}$ --- deferred transfer}
 \f{s}{\m{s}ource service \mut{$\mathbb{N}_S$}}
 \f{d}{\m{d}estination service \mut{$\mathbb{N}_S$}}
 \f{u}{credit destination's s\m{u}pervisor balance ($\top$) or regular balance ($\bot$) \mut{$\{\bot,\top\}$}}
@@ -474,10 +477,14 @@ Types in gray.}
 \f{\mathbf{d}}{service accounts \mut{$\langle\mathbb{N}_S\to\mathbb{A}\rangle$}}
 \f{\mathbf{i}}{staging (\m{i}ncoming) validator set \mut{$\lseq\mathbb{K}\rseq_\mathbb{V}$}}
 \f{\mathbf{q}}{authorization \m{q}ueues \mut{$\lseq\lseq\mathbb{H}\rseq_\mathsf{Q}\rseq_\mathsf{C}$}}
+\f{\mathbf{x}}{privileges \mut{$\mathbb{X}$}}
+
+% ---------------------------------------------------------------- privileges
+\cshead{$\mathbb{X}$ --- privileges \mut{($\chi$, $\mathbf{e}_\mathbf{x}$)}}
 \f{m}{\m{m}anager service \mut{$\mathbb{N}_S$}}
-\f{\mathbf{a}}{per-core \m{a}ssigners \mut{$\lseq\mathbb{N}_S\rseq_\mathsf{C}$}}
 \f{v}{delegator (\m{v}alidator-designate) \mut{$\mathbb{N}_S$}}
 \f{r}{\m{r}egistrar service \mut{$\mathbb{N}_S$}}
+\f{\mathbf{a}}{per-core \m{a}ssigners \mut{$\lseq\mathbb{N}_S\rseq_\mathsf{C}$}}
 \f{\mathbf{z}}{always-accumulate services $+$ gas \mut{$\langle\mathbb{N}_S\to\mathbb{N}_G\rangle$}}
 
 % ---------------------------------------------------------------- implications
@@ -486,7 +493,7 @@ Types in gray.}
 \f{\mathbf{e}}{partial stat\m{e} \mut{$\mathbb{S}$}}
 \f{\mathbf{w}}{services \m{w}ritten (modified) \mut{$\{\mathbb{N}_S\}$}; if a service and its supervisor both modify it in one round, the service's own results are dropped \mut{(except provisions)}}
 \f{i}{next free service \m{i}d \mut{$\mathbb{N}_S$}}
-\f{\mathbf{t}}{deferred \m{t}ransfers \mut{$\lseq\mathbb{X}\rseq$}}
+\f{\mathbf{t}}{deferred \m{t}ransfers \mut{$\lseq\mathbb{t}\rseq$}}
 \f{y}{\m{y}ielded accumulation trie result \mut{$\mathbb{H}?$}}
 \f{\mathbf{p}}{\m{p}rovided preimages \mut{$\{(\mathbb{N}_S,\mathbb{B})\}$}}
 \f{\mathbf{s}}{derived: the accumulating account, $\mathbf{e}_\mathbf{d}[s]$}

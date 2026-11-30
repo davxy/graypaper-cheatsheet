@@ -9,17 +9,20 @@ A compact, printable index of the notation used in the
   letters underlined and an *"easily confused"* section for the symbol pairs
   that trip everyone up (ϕ vs φ, ρ vs ϱ, ξ vs Ξ, …).
 - **Page 2 — Set Structures**: the tuple fields of each structured set
-  (𝔸, ℙ, 𝕎, ℝ, 𝔻, 𝔾, 𝕌, 𝕐, ℂ, 𝕊, 𝕃, 𝕏, 𝕂, 𝕋, 𝕄, 𝕀), with the field letters
+  (𝔸, ℙ, 𝕎, ℝ, 𝔻, 𝔾, 𝕌, 𝕐, ℂ, 𝕊, 𝕏, 𝕃, 𝕥, 𝕂, 𝕋, 𝕄, 𝕀), with the field letters
   used when destructuring and their types.
 
 The Gray Paper requires no particular math skill to read — the real cost is
 remembering a large vocabulary of single-letter symbols. This sheet is meant
 to be printed and taped next to your monitor.
 
-**Tracks Gray Paper draft: `0.8.0Δ`**, i.e. the unreleased `main` branch at
-commit `3861aed` (2026-10-30), 16 PRs after the 0.8.0 release (see
-`\gpversion` and `\gprevision` in `cheatsheet.tex`). Earlier builds are kept
-in `prev/`.
+**Tracks Gray Paper draft: `0.8.1`**, the release tagged `v0.8.1` (2026-11-16,
+`main` at `ab320d0`; see `\gpversion` and `\gprevision` in `cheatsheet.tex`).
+Earlier builds are kept in `prev/`.
+
+`graypaper/graypaper.pdf` is the official 0.8.1 release PDF (dark pages).
+`graypaper/graypaper-white.pdf` is the same release source built with a white
+page and black text.
 
 ## Building
 
